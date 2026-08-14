@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Power Book — Chapters 1, 2 and 5</title>
+<style>
+:root{
+  --paper:#f4f0e7;
+  --paper2:#ebe5d8;
+  --ink:#171714;
+  --muted:#6f6a60;
+  --rule:#cbc2b2;
+  --soft:#ded7c9;
+  --blue:#2f63db;
+  --blueSoft:#dfe8ff;
+  --red:#c94e3f;
+  --orange:#df7a33;
+  --green:#43866a;
+  --violet:#7457a8;
+  --gold:#ad8732;
+  --white:#fffdf7;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: Iowan Old Style, Baskerville, "Times New Roman", serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:inherit}
+button,input{font:inherit}
+button{color:inherit}
+::selection{background:#d5def8}
+.topbar{position:sticky;top:0;z-index:50;height:58px;border-bottom:1px solid var(--rule);background:rgba(244,240,231,.94);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 3vw}
+.brand{font-size:14px;font-weight:680;letter-spacing:.01em}
+.nav{display:flex;gap:5px;align-items:center}
+.nav a{text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:8px 10px;border-radius:20px;color:var(--muted)}
+.nav a:hover,.nav a:focus{background:var(--white);color:var(--ink);outline:none}
+.hero{min-height:56vh;display:grid;align-items:end;padding:9vh 7vw 8vh;border-bottom:1px solid var(--rule)}
+.hero-inner{max-width:980px}
+.eyebrow{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(58px,9vw,126px);line-height:.86;letter-spacing:-.055em;margin:0 0 28px}
+.hero p{font-size:clamp(18px,2vw,26px);line-height:1.35;max-width:760px;margin:0;color:#393731}
+.chapter{border-bottom:1px solid var(--rule)}
+.chapter-head{display:grid;grid-template-columns:150px 1fr;gap:32px;padding:84px 7vw 56px;align-items:start}
+.chapter-no{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:10px}
+.chapter-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,82px);line-height:.98;letter-spacing:-.04em;margin:0 0 20px}
+.chapter-head .lead{font-size:clamp(18px,1.7vw,24px);max-width:880px;margin:0;color:#38362f}
+.frame{margin:0 7vw 92px;border-top:1px solid var(--ink);padding-top:18px}
+.frame-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:22px}
+.frame-head h3{font-size:15px;font-weight:670;margin:0}
+.frame-head p{font-family:var(--mono);font-size:10px;color:var(--muted);margin:0;text-align:right}
+.caption{font-size:13px;line-height:1.55;color:var(--muted);max-width:870px;margin:14px 0 0}
+.kicker-line{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pill{border:1px solid var(--rule);background:transparent;border-radius:999px;padding:9px 13px;font-size:12px;cursor:pointer;transition:.15s}
+.pill:hover,.pill:focus{border-color:var(--ink);outline:none;background:var(--white)}
+.pill.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* CH1 */
+.tap-world{display:grid;grid-template-columns:minmax(220px,.64fr) minmax(520px,1.7fr);gap:24px;min-height:580px}
+.familiar{position:relative;background:var(--white);border:1px solid var(--rule);min-height:580px;padding:34px;overflow:hidden}
+.familiar .tap-icon{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:190px;height:190px}
+.familiar .tap-icon svg{width:100%;height:100%}
+.drop{position:absolute;width:17px;height:24px;background:var(--blue);border-radius:55% 45% 55% 45%;transform:rotate(45deg);left:50%;top:58%;margin-left:-7px;animation:drop 2.6s ease-in-out infinite}
+@keyframes drop{0%,18%{transform:translateY(0) rotate(45deg);opacity:0}28%{opacity:1}68%{transform:translateY(68px) rotate(45deg);opacity:1}78%,100%{transform:translateY(82px) rotate(45deg);opacity:0}}
+.familiar-phrase{position:absolute;left:28px;right:28px;bottom:28px;font-family:var(--serif);font-size:31px;line-height:1.08}
+.rel-field{position:relative;min-height:580px;border:1px solid var(--rule);background:linear-gradient(135deg,rgba(255,253,247,.75),rgba(244,240,231,.28));overflow:hidden}
+.rel-field svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.rel-node{position:absolute;z-index:2;border:1px solid var(--rule);background:rgba(255,253,247,.94);padding:9px 11px;border-radius:3px;font-size:12px;line-height:1.18;max-width:150px;box-shadow:0 1px 0 rgba(0,0,0,.03);transition:.18s}
+.rel-node small{display:block;color:var(--muted);font-family:var(--mono);font-size:9px;margin-top:4px}
+.rel-node:hover,.rel-node:focus-within{border-color:var(--blue);transform:translateY(-1px)}
+.rel-node.anchor{font-weight:720;border-color:var(--blue);background:var(--blueSoft)}
+.rel-node.leverage{border-color:var(--orange)}
+.field-note{position:absolute;z-index:3;left:22px;top:20px;max-width:300px;font-size:14px;line-height:1.35;background:rgba(244,240,231,.88);padding:7px 9px}
+.field-fade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 58% 55%, transparent 0 53%, rgba(244,240,231,.16) 70%, rgba(244,240,231,.65) 100%);z-index:1}
+.ch1-route{display:grid;grid-template-columns:1.05fr .95fr;gap:24px}
+.route-machine{border:1px solid var(--rule);background:var(--white);padding:28px;min-height:470px;position:relative}
+.route-title{font-family:var(--serif);font-size:34px;line-height:1.05;margin:0 0 5px}
+.route-sub{font-size:13px;color:var(--muted);margin:0 0 26px;max-width:600px}
+.route-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;position:relative;margin:42px 0 38px}
+.route-row:before{content:"";position:absolute;height:1px;background:var(--rule);left:4%;right:4%;top:31px;z-index:0}
+.route-step{position:relative;z-index:1;min-width:0;text-align:center}
+.route-step .dot{width:17px;height:17px;border-radius:50%;background:var(--paper2);border:1px solid var(--muted);margin:23px auto 11px;transition:.22s}
+.route-step b{font-size:11px;display:block;line-height:1.25;font-weight:660}
+.route-step span{font-size:9px;font-family:var(--mono);color:var(--muted);display:block;margin-top:4px;line-height:1.3}
+.route-step.on .dot{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 6px rgba(47,99,219,.10)}
+.route-step.on b{color:var(--blue)}
+.route-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.trigger{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 16px;cursor:pointer}
+.trigger:hover,.trigger:focus{background:var(--blue);border-color:var(--blue);outline:none}
+.route-status{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.capacity-field{border:1px solid var(--rule);background:var(--paper2);padding:28px;min-height:470px;position:relative;overflow:hidden}
+.capacity-field h4{font-size:14px;margin:0 0 6px}
+.capacity-field p{font-size:13px;color:var(--muted);max-width:520px;margin:0}
+.capacity-cloud{position:absolute;inset:112px 18px 18px}
+.cnode{position:absolute;border:1px dashed #928c80;background:rgba(244,240,231,.8);padding:8px 10px;font-size:11px;border-radius:999px;white-space:nowrap}
+.cnode:nth-child(1){left:5%;top:12%}.cnode:nth-child(2){left:38%;top:2%}.cnode:nth-child(3){right:5%;top:18%}.cnode:nth-child(4){left:18%;top:46%}.cnode:nth-child(5){right:22%;top:49%}.cnode:nth-child(6){left:7%;bottom:10%}.cnode:nth-child(7){left:44%;bottom:3%}.cnode:nth-child(8){right:4%;bottom:15%}
+.capacity-cloud svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.cnode{z-index:1}
+.lookahead{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.lookahead article{padding:22px 24px;min-height:162px;border-right:1px solid var(--rule)}
+.lookahead article:last-child{border-right:none}
+.lookahead .micro{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:13px}
+.lookahead h4{font-family:var(--serif);font-size:25px;font-weight:400;line-height:1.05;margin:0 0 9px}
+.lookahead p{font-size:12px;line-height:1.45;margin:0;color:#4b4840}
+
+/* CH2 */
+.history-shell{display:grid;grid-template-columns:220px 1fr;gap:18px;min-height:650px}
+.case-menu{border-right:1px solid var(--rule);padding-right:18px;display:flex;flex-direction:column;gap:3px}
+.case-btn{width:100%;text-align:left;border:0;background:transparent;padding:11px 10px;border-radius:3px;cursor:pointer;display:grid;grid-template-columns:43px 1fr;gap:8px;align-items:start}
+.case-btn .yr{font-family:var(--mono);font-size:9px;color:var(--muted);padding-top:2px}
+.case-btn .nm{font-size:12px;line-height:1.25}
+.case-btn:hover,.case-btn:focus{background:rgba(255,253,247,.7);outline:none}
+.case-btn.active{background:var(--ink);color:var(--paper)}
+.case-btn.active .yr{color:#c9c3b7}
+.case-btn.visited:not(.active) .nm:after{content:" •";color:var(--blue)}
+.case-stage{display:grid;grid-template-rows:minmax(420px,1fr) auto;border:1px solid var(--rule);background:var(--white);overflow:hidden}
+.stage-main{position:relative;min-height:420px;padding:28px;overflow:hidden}
+.stage-main .case-title{position:relative;z-index:5;display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.case-title h4{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.03;margin:0}
+.case-title p{font-family:var(--mono);font-size:9px;color:var(--muted);margin:6px 0 0;text-align:right;max-width:210px}
+.mechanism-svg{position:absolute;left:0;right:0;top:86px;bottom:0;width:100%;height:calc(100% - 86px)}
+.case-action{position:absolute;left:28px;bottom:24px;z-index:6;border:1px solid var(--ink);background:var(--white);border-radius:999px;padding:9px 14px;font-size:11px;cursor:pointer}
+.case-action:hover,.case-action:focus{background:var(--ink);color:var(--paper);outline:none}
+.case-action.engaged{background:var(--blue);color:white;border-color:var(--blue)}
+.ledger{display:grid;grid-template-columns:1fr 1fr 1.1fr 1fr 1.2fr;border-top:1px solid var(--rule);background:var(--paper)}
+.ledger div{padding:16px 14px;border-right:1px solid var(--rule);min-height:93px}
+.ledger div:last-child{border-right:none}
+.ledger span{display:block;font-family:var(--mono);font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:7px}
+.ledger b{display:block;font-size:11px;line-height:1.35;font-weight:610}
+.repertoire{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.rep{border:1px solid var(--rule);border-radius:999px;padding:6px 9px;font-size:10px;color:var(--muted)}
+.rep.seen{border-color:var(--blue);color:var(--blue);background:var(--blueSoft)}
+
+/* CH5 */
+.proposition-shell{display:grid;grid-template-columns:260px 1fr;gap:18px;min-height:720px}
+.prop-menu{display:flex;flex-direction:column;gap:8px}
+.prop-btn{border:1px solid var(--rule);background:rgba(255,253,247,.5);padding:13px 14px;text-align:left;cursor:pointer;border-radius:3px}
+.prop-btn strong{display:block;font-size:12px;font-weight:670;line-height:1.25}
+.prop-btn span{display:block;font-family:var(--mono);font-size:8px;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.05em}
+.prop-btn:hover,.prop-btn:focus{outline:none;border-color:var(--ink);background:var(--white)}
+.prop-btn.active{border-color:var(--blue);box-shadow:inset 3px 0 var(--blue);background:var(--white)}
+.prop-open{border-style:dashed}
+.prop-field{border:1px solid var(--rule);background:var(--white);display:grid;grid-template-rows:auto minmax(420px,1fr) auto;overflow:hidden}
+.prop-top{padding:22px 24px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.prop-top h4{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.04;margin:0 0 6px}
+.prop-top p{font-size:12px;line-height:1.45;color:var(--muted);margin:0;max-width:620px}
+.horizon{font-family:var(--mono);font-size:9px;border:1px solid var(--rule);padding:6px 8px;border-radius:999px;white-space:nowrap}
+.prop-canvas{position:relative;min-height:430px;overflow:hidden;background:radial-gradient(circle at 55% 52%,rgba(47,99,219,.05),transparent 45%)}
+.prop-canvas svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.pnode{position:absolute;z-index:2;min-width:94px;max-width:155px;padding:9px 10px;border:1px solid var(--ink);background:var(--paper);font-size:10px;line-height:1.2;border-radius:3px;cursor:pointer;transition:.18s}
+.pnode small{display:block;font-family:var(--mono);font-size:7px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+.pnode:hover,.pnode:focus{outline:none;transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.pnode.off{opacity:.3;text-decoration:line-through;border-style:dashed}
+.pnode.added{border-style:dashed;border-color:var(--violet);background:#f1ebfa}
+.prop-bottom{display:grid;grid-template-columns:1.3fr 1fr;border-top:1px solid var(--rule)}
+.readout{padding:18px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.readout div span{display:block;font-family:var(--mono);font-size:8px;text-transform:uppercase;color:var(--muted);letter-spacing:.06em;margin-bottom:5px}
+.readout div b{font-size:10px;line-height:1.35;display:block}
+.prop-tools{border-left:1px solid var(--rule);padding:17px 18px}
+.prop-tools .state{font-family:var(--mono);font-size:9px;margin-bottom:10px;color:var(--muted)}
+.prop-tools .state.holds{color:var(--green)}
+.prop-tools .state.breaks{color:var(--red)}
+.add-row{display:flex;gap:7px}
+.add-row input{width:100%;border:1px solid var(--rule);background:var(--paper);padding:8px 9px;font-size:10px;outline:none}
+.add-row input:focus{border-color:var(--violet)}
+.add-row button{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:8px 10px;font-size:10px;cursor:pointer}
+.tool-note{font-size:9px;color:var(--muted);margin:8px 0 0}
+.trace-note{margin:20px 7vw 70px;padding:28px 0 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:150px 1fr;gap:32px}
+.trace-note p{margin:0;font-family:var(--serif);font-size:28px;line-height:1.18;max-width:900px}
+.trace-note .chapter-no{padding-top:3px}
+footer{padding:70px 7vw 90px;display:grid;grid-template-columns:150px 1fr;gap:32px}
+footer p{font-family:var(--serif);font-size:30px;line-height:1.15;margin:0;max-width:850px}
+@media(max-width:980px){
+ .chapter-head{grid-template-columns:1fr;gap:8px}.chapter-no{padding:0}.tap-world,.ch1-route,.history-shell,.proposition-shell{grid-template-columns:1fr}.case-menu{border-right:0;border-bottom:1px solid var(--rule);padding:0 0 14px;display:grid;grid-template-columns:repeat(2,1fr)}.case-btn{grid-template-columns:40px 1fr}.prop-menu{display:grid;grid-template-columns:repeat(2,1fr)}.route-row{grid-template-columns:repeat(3,1fr);row-gap:18px}.route-row:before{display:none}.lookahead{grid-template-columns:1fr}.lookahead article{border-right:0;border-bottom:1px solid var(--rule)}.lookahead article:last-child{border-bottom:0}.ledger{grid-template-columns:1fr 1fr}.ledger div{border-bottom:1px solid var(--rule)}.prop-bottom{grid-template-columns:1fr}.prop-tools{border-left:0;border-top:1px solid var(--rule)}.readout{grid-template-columns:1fr 1fr}.trace-note,footer{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:640px){
+ .topbar{padding:0 16px}.nav a{padding:7px 7px}.nav a span{display:none}.hero{padding:10vh 20px 7vh}.chapter-head{padding:64px 20px 38px}.frame{margin:0 20px 72px}.tap-world{min-height:auto}.familiar,.rel-field{min-height:500px}.rel-node{font-size:10px;max-width:114px;padding:7px 8px}.route-machine,.capacity-field{min-height:480px;padding:20px}.case-menu{grid-template-columns:1fr}.case-stage{min-height:690px}.stage-main{min-height:500px}.ledger{grid-template-columns:1fr}.prop-menu{grid-template-columns:1fr}.prop-field{grid-template-rows:auto 600px auto}.readout{grid-template-columns:1fr}.prop-top{flex-direction:column}.trace-note,footer{margin-left:20px;margin-right:20px;padding-left:0;padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">The Power Book</div>
+  <nav class="nav" aria-label="Chapter navigation">
+    <a href="#chapter1"><span>Chapter </span>01</a>
+    <a href="#chapter2"><span>Chapter </span>02</a>
+    <a href="#chapter5"><span>Chapter </span>05</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Composing distributed agency into legitimate systemic capacity</div>
+    <h1>The Power Book</h1>
+    <p>Power arises through dependency. The question is how capacities that already exist can become perceptible, dependable and consequential in relation to one another.</p>
+  </div>
+</section>
+
+<section class="chapter" id="chapter1">
+  <header class="chapter-head">
+    <div class="chapter-no">01 / 07</div>
+    <div>
+      <h2>The changing landscape of power</h2>
+      <p class="lead">Turn on a tap. Water arrives. The conditions that make that ordinary moment possible stretch far beyond what we can see.</p>
+    </div>
+  </header>
+
+  <div class="frame">
+    <div class="frame-head">
+      <h3>Follow the water outward</h3>
+      <p>the edge weakens as the relations continue</p>
+    </div>
+    <div class="tap-world">
+      <div class="familiar">
+        <div class="kicker-line">something close at hand</div>
+        <div class="tap-icon" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <path d="M45 78h67c18 0 31 13 31 30v5h25v25h-52v-29c0-5-4-9-9-9H45z" fill="none" stroke="#171714" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M74 78V53h46v25M97 53V31M76 31h42" fill="none" stroke="#171714" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="drop"></div>
+        <div class="familiar-phrase">Water arrives<br>at the tap.</div>
+      </div>
+      <div class="rel-field" id="waterField">
+        <div class="field-note">Water reaching here depends on relationships that continue far beyond the pipe.</div>
+        <svg viewBox="0 0 800 580" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="#b4ad9f" stroke-width="1.15" opacity=".76">
+            <path d="M650 308 C590 280 538 245 470 200 S350 150 280 128"/>
+            <path d="M650 308 C578 330 535 365 457 395 S335 426 254 438"/>
+            <path d="M650 308 C600 230 552 150 467 92"/>
+            <path d="M650 308 C606 391 565 450 500 505"/>
+            <path d="M470 200 C423 236 392 272 350 310"/>
+            <path d="M457 395 C430 350 400 332 350 310"/>
+            <path d="M280 128 C250 184 230 220 201 260"/>
+            <path d="M254 438 C224 385 205 325 201 260"/>
+            <path d="M350 310 C305 310 255 295 201 260"/>
+            <path d="M467 92 C397 74 338 72 285 63"/>
+            <path d="M500 505 C430 520 365 521 308 525"/>
+          </g>
+          <g fill="none" stroke="#df7a33" stroke-width="2" opacity=".74">
+            <path d="M650 308 C596 309 546 310 488 310"/>
+            <path d="M488 310 C452 310 407 310 350 310"/>
+          </g>
+          <circle cx="650" cy="308" r="8" fill="#2f63db"/>
+          <circle cx="488" cy="310" r="7" fill="#df7a33"/>
+          <circle cx="350" cy="310" r="7" fill="#df7a33"/>
+        </svg>
+        <div class="rel-node anchor" style="right:7%;top:48%">tap / home<small>visible encounter</small></div>
+        <div class="rel-node leverage" style="left:53%;top:48%">pipe pressure<small>dependency</small></div>
+        <div class="rel-node leverage" style="left:36%;top:48%">pumps + power<small>dependency</small></div>
+        <div class="rel-node" style="left:53%;top:27%">treatment<small>water quality</small></div>
+        <div class="rel-node" style="left:51%;bottom:21%">maintenance<small>repair capacity</small></div>
+        <div class="rel-node" style="left:28%;top:18%">rivers + groundwater<small>source</small></div>
+        <div class="rel-node" style="left:26%;bottom:17%">contracts + finance<small>resources</small></div>
+        <div class="rel-node" style="left:11%;top:40%">land + rainfall<small>catchment</small></div>
+        <div class="rel-node" style="left:11%;top:7%">weather<small>changing condition</small></div>
+        <div class="rel-node" style="left:14%;bottom:5%">rules + people<small>governance / work</small></div>
+        <div class="field-fade"></div>
+      </div>
+    </div>
+    <p class="caption">Leverage appears where an action reaches a dependency. The orange points are not a universal hierarchy of leverage. They show two dependencies in this particular route to the tap.</p>
+  </div>
+
+  <div class="frame">
+    <div class="frame-head">
+      <h3>A signal becomes action because the relationships already stand</h3>
+      <p>trigger the event</p>
+    </div>
+    <div class="ch1-route">
+      <div class="route-machine">
+        <div class="kicker-line">a pipe bursts</div>
+        <h4 class="route-title">The response does not begin from zero.</h4>
+        <p class="route-sub">Information, authority, resources and operating routes are already connected before the failure appears.</p>
+        <div class="route-row" id="routeRow">
+          <div class="route-step"><div class="dot"></div><b>signal</b><span>pressure / report</span></div>
+          <div class="route-step"><div class="dot"></div><b>locate</b><span>asset map / data</span></div>
+          <div class="route-step"><div class="dot"></div><b>decide</b><span>role / authority</span></div>
+          <div class="route-step"><div class="dot"></div><b>release</b><span>budget / contract</span></div>
+          <div class="route-step"><div class="dot"></div><b>act</b><span>crew / supplier</span></div>
+          <div class="route-step"><div class="dot"></div><b>learn</b><span>repair / update</span></div>
+        </div>
+        <div class="route-actions">
+          <button class="trigger" id="burstBtn">Pipe bursts</button>
+          <span class="route-status" id="routeStatus">standing route ready</span>
+        </div>
+      </div>
+      <div class="capacity-field">
+        <h4>Capacities can be present before their coordinating relationships are.</h4>
+        <p>Money, knowledge, labour, land, legal standing, demand and trust may all exist across a situation. Acting together can still require new connections.</p>
+        <div class="capacity-cloud">
+          <svg viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="#989185" stroke-width="1" stroke-dasharray="4 6" opacity=".55" fill="none">
+              <path d="M70 52 C160 80 160 135 207 158"/><path d="M195 25 C230 80 230 125 207 158"/><path d="M415 68 C330 90 280 122 207 158"/><path d="M115 150 C165 155 180 158 207 158"/><path d="M360 156 C310 158 260 158 207 158"/><path d="M70 245 C120 210 160 185 207 158"/><path d="M230 274 C220 228 215 195 207 158"/><path d="M425 236 C350 215 278 190 207 158"/>
+            </g>
+          </svg>
+          <span class="cnode">knowledge</span><span class="cnode">legal standing</span><span class="cnode">money</span><span class="cnode">labour</span><span class="cnode">land</span><span class="cnode">demand</span><span class="cnode">trust</span><span class="cnode">care / time</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame">
+    <div class="frame-head"><h3>The question opens in three directions</h3><p>read sideways, not as a sequence</p></div>
+    <div class="lookahead">
+      <article><div class="micro">historical mechanism</div><h4>Where did a capacity meet a dependency?</h4><p>At the docks, goods depended on labour. Coordinated withdrawal reached that relationship directly.</p></article>
+      <article><div class="micro">present coordination jump</div><h4>What if leverage sits across several linked dependencies?</h4><p>Finance, energy, logistics, data, law, land and demand can each alter what becomes possible elsewhere.</p></article>
+      <article><div class="micro">propositions to test</div><h4>What could become dependable before the moment that needs it?</h4><p>Conditional purchasing, standing litigation, land transition and shared attention are later attempts to make that question operational.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="chapter2">
+  <header class="chapter-head">
+    <div class="chapter-no">02 / 07</div>
+    <div>
+      <h2>What history teaches about constructing power</h2>
+      <p class="lead">A strike, a cooperative, a body between an axe and a tree, a transport network, a legal campaign and a change in dress do not share one surface form. They reveal different mechanisms through which capacity becomes consequential.</p>
+    </div>
+  </header>
+
+  <div class="frame">
+    <div class="frame-head"><h3>A repertoire of mechanisms</h3><p>choose a history</p></div>
+    <div class="history-shell">
+      <div class="case-menu" id="caseMenu"></div>
+      <div>
+        <div class="case-stage">
+          <div class="stage-main" id="stageMain">
+            <div class="case-title"><div><h4 id="caseTitle"></h4></div><p id="caseNote"></p></div>
+            <svg class="mechanism-svg" id="mechanismSvg" viewBox="0 0 900 430" preserveAspectRatio="none" aria-label="Historical mechanism"></svg>
+            <button class="case-action" id="caseAction"></button>
+          </div>
+          <div class="ledger" id="caseLedger"></div>
+        </div>
+        <div class="repertoire" id="repertoire"></div>
+      </div>
+    </div>
+    <p class="caption">The shared ledger makes the cases comparable. The stage keeps their mechanisms different. Time appears when duration is part of the mechanism rather than as a universal historical timeline.</p>
+  </div>
+</section>
+
+<section class="chapter" id="chapter5">
+  <header class="chapter-head">
+    <div class="chapter-no">05 / 07</div>
+    <div>
+      <h2>What becomes constructible</h2>
+      <p class="lead">The capacities are already around us. A proposition changes what becomes dependable in relation to what, then asks whether that configuration can produce a consequence worth testing.</p>
+    </div>
+  </header>
+
+  <div class="frame">
+    <div class="frame-head"><h3>Enter through a proposition. Then change it.</h3><p>click a capacity to remove or restore it</p></div>
+    <div class="proposition-shell">
+      <div class="prop-menu" id="propMenu"></div>
+      <div class="prop-field">
+        <div class="prop-top"><div><h4 id="propTitle"></h4><p id="propIntro"></p></div><div class="horizon" id="propHorizon"></div></div>
+        <div class="prop-canvas" id="propCanvas"><svg id="propSvg" viewBox="0 0 900 430" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        <div class="prop-bottom">
+          <div class="readout" id="propReadout"></div>
+          <div class="prop-tools">
+            <div class="state" id="configState"></div>
+            <div class="add-row"><input id="capacityInput" maxlength="36" placeholder="add another capacity"><button id="addCapacityBtn">Add</button></div>
+            <p class="tool-note">A new capacity enters unresolved. It remains visible until the proposition is reset or changed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">Aggregative and compositional power are shown as properties of a pathway, not as stages. A proposition can contain both.</p>
+  </div>
+
+  <div class="trace-note">
+    <div class="chapter-no">open field</div>
+    <p>Take a dependency that shapes everyday life. Find the capacities already distributed around it. Ask what could be composed that cannot readily be organised today.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="chapter-no">01 ↔ 02 ↔ 05</div>
+  <p>See the relations. Recognise how people have acted through them. Recompose them into propositions that can be challenged, improved and tested.</p>
+</footer>
+
+<script>
+/* Chapter 1 signal route */
+const burstBtn=document.getElementById('burstBtn');
+const routeSteps=[...document.querySelectorAll('.route-step')];
+const routeStatus=document.getElementById('routeStatus');
+let routeTimer=[];
+function resetRoute(){routeTimer.forEach(clearTimeout);routeTimer=[];routeSteps.forEach(s=>s.classList.remove('on'));routeStatus.textContent='standing route ready';burstBtn.textContent='Pipe bursts';burstBtn.disabled=false;}
+burstBtn.addEventListener('click',()=>{
+  resetRoute();burstBtn.disabled=true;burstBtn.textContent='Signal travelling…';
+  const labels=['signal detected','network located','authority engaged','resources released','repair underway','repair recorded; route remains'];
+  routeSteps.forEach((s,i)=>routeTimer.push(setTimeout(()=>{s.classList.add('on');routeStatus.textContent=labels[i];if(i===routeSteps.length-1){burstBtn.disabled=false;burstBtn.textContent='Run again';}},i*520)));
+});
+
+/* Chapter 2 historical repertoire */
+const cases=[
+ {id:'dock',year:'1889',name:'London Dock Strike',note:'organised withdrawal at a labour dependency',action:'Withhold labour',mechanism:'withhold',capacity:'organised labour',dependency:'movement of goods depends on dock labour',consequence:'movement slows; bargaining conditions change',travels:'withdrawal gains leverage where a wider flow depends on the capacity'},
+ {id:'roch',year:'1844',name:'Rochdale',note:'redirect purchasing and build alternative provision',action:'Redirect purchasing',mechanism:'redirect + build',capacity:'purchasing + small capital + shared rules',dependency:'households depend on provision; stores depend on demand',consequence:'a member-owned provision loop becomes durable',travels:'build an alternative that changes the relationship around exchange'},
+ {id:'chipko',year:'1730 / 1974',name:'Khejarli / Chipko',note:'embodied refusal changes the relationship to an intended action',action:'Interpose the body',mechanism:'interpose',capacity:'bodily presence + collective refusal',dependency:'local lives depend on forest; felling depends on access to trees',consequence:'the act of cutting becomes physically and morally harder to carry out',travels:'presence can create a red line inside a dependency'},
+ {id:'mont',year:'1955–56',name:'Montgomery',note:'381 days of refusal sustained by replacement infrastructure and law',action:'Sustain refusal',mechanism:'sustain',capacity:'refusal + transport + organisation + shared cost + law',dependency:'bus system depends on riders; boycott depends on mobility',consequence:'refusal persists long enough to reach legal and economic leverage',travels:'refusal becomes durable when replacement capacity carries the cost of continuing'},
+ {id:'brown',year:'1930s–1954',name:'Brown v. Board',note:'long-horizon legal capacity before the visible judgment',action:'Build capacity',mechanism:'compose',capacity:'plaintiffs + lawyers + evidence + organisations + finance',dependency:'segregation depends on the legal order',consequence:'a multi-case legal strategy reaches a consequential court moment',travels:'different non-substitutable capacities can accumulate around a legal dependency'},
+ {id:'dress',year:'1850s → 20th c.',name:'Dress reform / Chanel',note:'living another possibility until it becomes more imaginable and repeatable',action:'Repeat possibility',mechanism:'embody',capacity:'bodily practice + visibility + repetition + design',dependency:'social norms depend partly on what feels familiar and imaginable',consequence:'another way of moving and appearing becomes increasingly ordinary',travels:'embodied demonstration can widen the field of social possibility'},
+ {id:'ostrom',year:'many places',name:'Polycentric governance',note:'coordination across several centres with distinct knowledge and responsibility',action:'Coordinate centres',mechanism:'govern together',capacity:'local knowledge + rules + monitoring + shared decision-making',dependency:'shared resources depend on many actors over time',consequence:'durable coordination can form without one centre absorbing the others',travels:'autonomy and coordination can coexist through rules spanning multiple centres'}
+];
+let activeCase=0, engaged=false; const visited=new Set();
+const caseMenu=document.getElementById('caseMenu'),caseTitle=document.getElementById('caseTitle'),caseNote=document.getElementById('caseNote'),mechanismSvg=document.getElementById('mechanismSvg'),caseAction=document.getElementById('caseAction'),caseLedger=document.getElementById('caseLedger'),repertoire=document.getElementById('repertoire');
+function svgText(x,y,text,size=14,anchor='middle',weight=500,fill='#171714'){return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="system-ui,sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${text}</text>`}
+function drawCase(c,on){
+ const ink='#171714',rule='#b8b0a2',blue='#2f63db',orange='#df7a33',paper='#f4f0e7',green='#43866a'; let s='';
+ if(c.id==='dock'){
+   s+=`<line x1="85" y1="235" x2="810" y2="235" stroke="${rule}" stroke-width="4"/>`;
+   [135,245,355,465,575,685].forEach((x,i)=>s+=`<rect x="${x}" y="185" width="82" height="48" fill="${on && i>1?paper:'#ddd5c6'}" stroke="${ink}"/>`);
+   s+=svgText(115,170,'goods'); s+=svgText(450,315,'dock labour',15);
+   [340,395,450,505,560].forEach(x=>s+=`<circle cx="${x}" cy="275" r="12" fill="${on?blue:ink}"/>`);
+   if(on) s+=`<line x1="305" y1="235" x2="625" y2="235" stroke="${paper}" stroke-width="8"/><line x1="305" y1="235" x2="625" y2="235" stroke="${orange}" stroke-width="2" stroke-dasharray="6 7"/>`;
+   s+=svgText(450,350,on?'movement interrupted at the dependency':'movement depends on labour',13,'middle',500,on?orange:'#6f6a60');
+ }
+ if(c.id==='roch'){
+   s+=`<circle cx="225" cy="220" r="82" fill="none" stroke="${rule}" stroke-width="2"/>`+svgText(225,215,'individual',14)+svgText(225,236,'purchases',14);
+   s+=`<circle cx="620" cy="220" r="108" fill="none" stroke="${on?blue:rule}" stroke-width="${on?4:2}"/>`+svgText(620,196,'shared provision',15)+svgText(620,218,'rules · ownership',12)+svgText(620,238,'use of surplus',12);
+   for(let i=0;i<8;i++){let a=(Math.PI*2*i)/8;let x=225+Math.cos(a)*132,y=220+Math.sin(a)*132;s+=`<circle cx="${x}" cy="${y}" r="9" fill="${ink}"/>`;s+=`<path d="M ${x} ${y} Q 420 100  ${on?590:290} ${on?210:220}" fill="none" stroke="${on?blue:rule}" stroke-width="${on?2.2:1}" opacity=".75"/>`}
+   if(on)s+=`<path d="M555 276 C620 335 690 310 710 248" fill="none" stroke="${green}" stroke-width="3" marker-end="url(#arr)"/>`;
+   s+=svgText(435,378,on?'demand is redirected into an institution people also govern':'purchasing is dispersed',13,'middle',500,on?blue:'#6f6a60');
+ }
+ if(c.id==='chipko'){
+   s+=`<line x1="130" y1="260" x2="770" y2="260" stroke="${rule}" stroke-width="2"/>`;
+   s+=`<path d="M680 260 L680 125 M630 175 L680 125 L732 177" fill="none" stroke="${green}" stroke-width="8" stroke-linecap="round"/>`+svgText(680,300,'tree',13);
+   s+=`<path d="M160 210 L305 250" stroke="${ink}" stroke-width="9"/><path d="M303 250 L352 232" stroke="${ink}" stroke-width="9"/>`+svgText(200,190,'intended felling',12);
+   if(on){s+=`<circle cx="500" cy="195" r="16" fill="${blue}"/><line x1="500" y1="212" x2="500" y2="280" stroke="${blue}" stroke-width="8"/><line x1="500" y1="235" x2="460" y2="265" stroke="${blue}" stroke-width="7"/><line x1="500" y1="235" x2="545" y2="252" stroke="${blue}" stroke-width="7"/>`+svgText(500,330,'the body enters the relationship',13,'middle',600,blue);}
+   else{s+=`<path d="M355 235 C445 218 545 198 640 178" fill="none" stroke="${orange}" stroke-width="2" stroke-dasharray="8 7"/>`+svgText(475,330,'access to the tree remains open',13,'middle',500,'#6f6a60')}
+ }
+ if(c.id==='mont'){
+   s+=svgText(138,115,'bus system',14);s+=`<path d="M110 140 C260 115 390 155 520 130 S700 115 790 145" fill="none" stroke="${on?'#c5bdaf':ink}" stroke-width="5" opacity="${on?.45:1}"/>`;
+   [170,270,370,470,570,670].forEach(x=>s+=`<circle cx="${x}" cy="${on?260:210}" r="10" fill="${blue}"/>`);
+   if(on){s+=svgText(450,205,'381 days',18,'middle',700,orange);s+=`<path d="M145 265 C245 340 335 250 430 315 S620 338 755 260" fill="none" stroke="${blue}" stroke-width="3"/>`;['walk','car pools','taxis','organisation','law'].forEach((t,i)=>s+=svgText(180+i*130,360,t,11,'middle',500,'#38362f'));}
+   else s+=svgText(450,335,'refusal has a cost that must be carried',13,'middle',500,'#6f6a60');
+ }
+ if(c.id==='brown'){
+   s+=`<line x1="90" y1="285" x2="810" y2="285" stroke="${rule}" stroke-width="2"/>`;
+   [135,270,410,555,720].forEach((x,i)=>{let ys=[230,190,215,165,125][i];let labels=['plaintiffs','legal strategy','organisations','evidence','five lawsuits'][i];if(on||i===0){s+=`<circle cx="${x}" cy="${ys}" r="${on?16:10}" fill="${i===4?orange:blue}" opacity="${on?1:.35}"/><line x1="${x}" y1="${ys+16}" x2="${x}" y2="285" stroke="${rule}" stroke-width="1"/>`;s+=svgText(x,ys-28,labels,11)}});
+   s+=svgText(105,320,'1930s',11,'start',500,'#6f6a60')+svgText(795,320,'1954',11,'end',500,'#6f6a60');
+   if(on){s+=`<path d="M135 230 C280 110 530 115 720 125" fill="none" stroke="${blue}" stroke-width="2.5"/>`+svgText(450,380,'capacity accumulates before the visible court moment',13,'middle',500,blue)}
+ }
+ if(c.id==='dress'){
+   const count=on?9:3; for(let i=0;i<count;i++){let x=125+(i%5)*145,y=155+Math.floor(i/5)*150,op=on?(.35+i*.07):.55;s+=`<circle cx="${x}" cy="${y-32}" r="16" fill="${blue}" opacity="${op}"/><path d="M${x} ${y-14} L${x} ${y+42} M${x} ${y} L${x-28} ${y+24} M${x} ${y} L${x+28} ${y+24} M${x} ${y+42} L${x-23} ${y+88} M${x} ${y+42} L${x+23} ${y+88}" stroke="${blue}" stroke-width="5" opacity="${op}" fill="none"/>`;}
+   s+=svgText(450,390,on?'visible → repeatable → increasingly ordinary':'another bodily possibility becomes visible',13,'middle',500,on?blue:'#6f6a60');
+ }
+ if(c.id==='ostrom'){
+   const ns=[[180,130],[420,95],[690,145],[235,320],[520,305],[745,320]];ns.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="42" fill="${paper}" stroke="${on?blue:ink}" stroke-width="${on?2.5:1.5}"/>`+svgText(p[0],p[1]+4,['users','local rules','monitoring','resource','sanctions','revision'][i],11)});
+   const es=[[0,1],[1,2],[0,3],[1,4],[2,5],[3,4],[4,5],[1,3],[2,4]];es.forEach(e=>{let a=ns[e[0]],b=ns[e[1]];s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${on?blue:rule}" stroke-width="${on?2:1}" opacity="${on?.7:.55}"/>`});s+=svgText(450,400,on?'coordination emerges across several centres':'several centres retain distinct roles',13,'middle',500,on?blue:'#6f6a60');
+ }
+ return `<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="${green}"/></marker></defs>`+s;
+}
+function renderCases(){
+ caseMenu.innerHTML=cases.map((c,i)=>`<button class="case-btn ${i===activeCase?'active':''} ${visited.has(i)?'visited':''}" data-i="${i}"><span class="yr">${c.year}</span><span class="nm">${c.name}</span></button>`).join('');
+ [...caseMenu.querySelectorAll('button')].forEach(b=>b.onclick=()=>{activeCase=+b.dataset.i;engaged=false;visited.add(activeCase);renderCases()});
+ const c=cases[activeCase];caseTitle.textContent=c.name;caseNote.textContent=c.note;caseAction.textContent=c.action;caseAction.classList.toggle('engaged',engaged);mechanismSvg.innerHTML=drawCase(c,engaged);
+ const labs=[['capacity',c.capacity],['dependency',c.dependency],['mechanism',c.mechanism],['consequence',c.consequence],['what travels',c.travels]];caseLedger.innerHTML=labs.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ repertoire.innerHTML=cases.map((c,i)=>`<span class="rep ${visited.has(i)||i===activeCase?'seen':''}">${c.mechanism}</span>`).join('');
+}
+caseAction.addEventListener('click',()=>{engaged=!engaged;visited.add(activeCase);renderCases()});
+visited.add(0);renderCases();
+
+/* Chapter 5 proposition field */
+const props=[
+ {id:'purchase',title:'Conditional purchasing',tag:'future demand',horizon:'H1 within a wider H2 configuration',intro:'Make future demand dependable before purchase so it can shape what becomes viable to supply.',nodes:[['households','capacity'],['purchasing commitment','condition'],['threshold','condition'],['supplier configuration','capacity'],['generation','capacity'],['finance + contracts','capacity'],['future revenue','leverage'],['viable supply','consequence']],edges:[[0,1],[1,2],[2,3],[3,4],[3,5],[4,7],[5,7],[1,6],[6,3]],required:[0,1,2,3,6],leverage:'revenue and demand suppliers depend on',affected:'households, suppliers, workers, places of generation',consequence:'conditional demand changes what becomes viable to supply',revise:'price, ownership, generation, local investment and data conditions; threshold; exit rights'},
+ {id:'deposit',title:"Depositors' mandate",tag:'coordinated financial capacity',horizon:'mainly H1 / threshold aggregation',intro:'Make conditions attached to distributed savings and deposits legible and coordinatable.',nodes:[['account holders','capacity'],['deposits','capacity'],['shared conditions','condition'],['alignment threshold','condition'],['bank funding','dependency'],['customer relationship','dependency'],['keep / move decision','action'],['lending + investment response','consequence']],edges:[[0,1],[1,4],[0,2],[2,3],[3,6],[6,1],[4,7],[5,7]],required:[0,1,2,3,4],leverage:'funding base and customer relationships',affected:'depositors, borrowers, institutions, wider financial stability',consequence:'bounded coordinated commitments influence lending or investment relationships',revise:'threshold, conditions, exit, stability safeguards'},
+ {id:'litigation',title:'Standing litigation commons',tag:'standing legal capacity',horizon:'mainly H2 / differentiated capacities',intro:'Compose standing, evidence, expertise and finance into a durable legal capacity before a crisis becomes a one-off scramble.',nodes:[['plaintiffs / standing','capacity'],['evidence','capacity'],['legal expertise','capacity'],['finance','capacity'],['case conditions','condition'],['legal strategy','capacity'],['legal duty / liability','leverage'],['actionable case','consequence']],edges:[[0,4],[1,4],[2,4],[3,4],[4,5],[5,6],[6,7]],required:[0,1,2,3,4,5],leverage:'legal duties, liabilities and rights',affected:'plaintiffs, defendants, affected non-participants, future precedent',consequence:'a viable case becomes actionable when the required configuration exists',revise:'standing, evidentiary threshold, finance, case selection and stopping rules'},
+ {id:'land',title:'Land transition composition',tag:'mutual conditionality',horizon:'mainly H2, with possible H1 moves inside it',intro:'Connect conditional commitments across land, practice, demand, finance, insurance, regulation and stewardship without one actor absorbing the whole configuration.',nodes:[['farmers / practice','capacity'],['landholders','capacity'],['buyers / demand','capacity'],['patient finance','capacity'],['insurers','capacity'],['public bodies','capacity'],['monitoring + stewardship','condition'],['viable transition','consequence']],edges:[[0,6],[1,6],[2,0],[2,3],[3,6],[4,6],[5,6],[6,7],[2,7],[4,7]],required:[0,1,2,3,4,6],leverage:'demand, finance, insurance, regulation and land use together',affected:'farmers, landholders, workers, residents, ecosystems, future stewards',consequence:'a viable transition configuration forms across actors that retain different roles and rights',revise:'commitment conditions, evidence, benefit distribution, governance, reversibility'},
+ {id:'attention',title:'Attention as shared infrastructure',tag:'comprehension to action',horizon:'H2 / differentiated observations and capacities',intro:'Compose partial observations so hidden dependencies become visible and actionable without forcing them into one authorised story.',nodes:[['residents','observation'],['sensors','observation'],['researchers','interpretation'],['species change','observation'],['maintenance crews','capacity'],['institutions','capacity'],['shared field of attention','condition'],['actionable pattern','consequence']],edges:[[0,6],[1,6],[2,6],[3,6],[4,6],[5,6],[6,7]],required:[0,1,2,6],leverage:'shared perception of dependencies and available response capacity',affected:'contributors, affected residents, institutions, ecosystems',consequence:'patterns become visible enough to identify dependencies and possible responses',revise:'provenance, conflicting interpretations, visibility, authority to act'}
+];
+let activeProp=0,propOff=new Set(),addedNode=null;
+const propMenu=document.getElementById('propMenu'),propTitle=document.getElementById('propTitle'),propIntro=document.getElementById('propIntro'),propHorizon=document.getElementById('propHorizon'),propCanvas=document.getElementById('propCanvas'),propSvg=document.getElementById('propSvg'),propReadout=document.getElementById('propReadout'),configState=document.getElementById('configState'),capacityInput=document.getElementById('capacityInput'),addCapacityBtn=document.getElementById('addCapacityBtn');
+const positions=[[12,16],[39,8],[68,18],[16,50],[46,46],[75,50],[34,76],[70,77]];
+function lineFor(a,b,on){let p1=positions[a],p2=positions[b];let x1=p1[0]*9+55,y1=p1[1]*4.3+22,x2=p2[0]*9+55,y2=p2[1]*4.3+22;return `<path d="M${x1} ${y1} C${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}, ${x2} ${y2}" fill="none" stroke="${on?'#2f63db':'#c5bdaf'}" stroke-width="${on?2.4:1}" ${on?'':'stroke-dasharray="5 6"'} opacity="${on?.72:.42}"/>`}
+function renderProps(){
+ propMenu.innerHTML=props.map((p,i)=>`<button class="prop-btn ${i===activeProp?'active':''}" data-i="${i}"><strong>${p.title}</strong><span>${p.tag}</span></button>`).join('')+`<button class="prop-btn prop-open" id="openProp"><strong>Another proposition…</strong><span>the field remains incomplete</span></button>`;
+ [...propMenu.querySelectorAll('[data-i]')].forEach(b=>b.onclick=()=>{activeProp=+b.dataset.i;propOff=new Set();addedNode=null;capacityInput.value='';renderProps()});
+ document.getElementById('openProp').onclick=()=>{document.getElementById('capacityInput').focus();};
+ const p=props[activeProp];propTitle.textContent=p.title;propIntro.textContent=p.intro;propHorizon.textContent=p.horizon;
+ const allRequired=p.required.every(i=>!propOff.has(i));
+ propSvg.innerHTML=p.edges.map(e=>lineFor(e[0],e[1],!propOff.has(e[0])&&!propOff.has(e[1]))).join('')+(addedNode?`<path d="M805 75 C760 110 710 125 650 145" fill="none" stroke="#7457a8" stroke-width="1.5" stroke-dasharray="4 6" opacity=".65"/>`:``);
+ propCanvas.querySelectorAll('.pnode').forEach(n=>n.remove());
+ p.nodes.forEach((n,i)=>{let b=document.createElement('button');b.className='pnode'+(propOff.has(i)?' off':'');b.style.left=positions[i][0]+'%';b.style.top=positions[i][1]+'%';b.innerHTML=`${n[0]}<small>${n[1]}</small>`;b.onclick=()=>{propOff.has(i)?propOff.delete(i):propOff.add(i);renderProps()};propCanvas.appendChild(b)});
+ if(addedNode){let b=document.createElement('button');b.className='pnode added';b.style.right='3%';b.style.top='8%';b.innerHTML=`${addedNode}<small>unresolved capacity</small>`;b.title='Added by you; relation still unresolved';propCanvas.appendChild(b)}
+ propReadout.innerHTML=[['leverage',p.leverage],['affected',p.affected],['possible consequence',p.consequence],['revision',p.revise],['conditions',allRequired?'required capacities currently available':'one or more required capacities are unavailable'],['pathway',p.horizon]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ configState.className='state '+(allRequired?'holds':'breaks');configState.textContent=allRequired?'configuration currently holds':'configuration incomplete: a required relation has weakened';
+}
+addCapacityBtn.addEventListener('click',()=>{let v=capacityInput.value.trim();if(!v)return;addedNode=v;renderProps()});
+capacityInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCapacityBtn.click()}});
+renderProps();
+</script>
+</body>
+</html>
